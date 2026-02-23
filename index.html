@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Signal Clock</title>
+
+  <!-- ABC Diatype (replace with your hosted version if needed) -->
+  <link href="https://fonts.cdnfonts.com/css/abc-diatype" rel="stylesheet">
+
+  <link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+
+  <div class="clock">
+
+    <div class="time-block hours" id="hours">00</div>
+    <div class="time-block minutes" id="minutes">00</div>
+    <div class="time-block seconds" id="seconds">00</div>
+
+    <div class="signal-line"></div>
+
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+
+      document.getElementById("hours").textContent = h;
+      document.getElementById("minutes").textContent = m;
+      document.getElementById("seconds").textContent = s;
+
+      // Subtle minute drift effect
+      document.querySelector(".minutes").style.transform =
+        `translateX(${m * 0.3}px)`;
+
+      // Seconds influence vertical signal
+      document.querySelector(".signal-line").style.height =
+        `${s * 5}px`;
+    }
+
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+
+</body>
+</html>

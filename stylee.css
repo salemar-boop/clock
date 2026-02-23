@@ -1,0 +1,63 @@
+/* Required background color */
+body {
+  margin: 0;
+  background-color: #d3d3d3;
+  font-family: 'ABC Diatype', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Main container */
+.clock {
+  position: relative;
+  width: 60vw;
+  height: 60vh;
+}
+
+/* Shared time style */
+.time-block {
+  position: absolute;
+  font-size: 12vw;
+  letter-spacing: -0.05em;
+  transition: transform 0.8s ease;
+}
+
+/* Hours anchor */
+.hours {
+  position: relative; /* Relative used intentionally */
+  font-weight: 700;
+  top: 10%;
+  left: 5%;
+}
+
+/* Minutes drift */
+.minutes {
+  position: absolute;
+  font-weight: 400;
+  top: 40%;
+  left: 5%;
+  opacity: 0.8;
+}
+
+/* Seconds whisper */
+.seconds {
+  position: fixed; /* Fixed used intentionally */
+  bottom: 5%;
+  right: 5%;
+  font-size: 4vw;
+  opacity: 0.4;
+}
+
+/* Flowing signal */
+.signal-line {
+  position: absolute; /* Absolute used intentionally */
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: black;
+  height: 0;
+  transition: height 0.5s ease;
+}
